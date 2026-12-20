@@ -1,0 +1,31 @@
+ESP32 FreeRTOS Week 1 - Timing Log
+==================================
+
+Hardware: ESP32 + MPU6050
+Serial baud rate: 115200
+Configured task periods:
+  SensorTask: 500 ms
+  LEDTask:    500 ms
+  SerialTask: 2000 ms
+
+Captured Serial Monitor report
+------------------------------
+Acceleration X: 0.75
+Acceleration Y: 0.06
+Acceleration Z: 10.37
+Sensor Task Period: 500.00 ms
+LED Task Period: 500.00 ms
+Serial Task Period: 2000.00 ms
+
+Measurement notes
+-----------------
+The task periods above are the measured start-to-start intervals calculated
+by subtracting consecutive esp_timer_get_time() readings in each task.
+The firmware reports these measured intervals in milliseconds.
+
+Important:
+This file records the Serial Monitor values shared during the project
+discussion. For a stronger submission, capture and append at least three
+consecutive Serial Monitor reports from a fresh run, showing that the
+measured periods remain close to 500 ms, 500 ms, and 2000 ms respectively.
+Do not invent or manually alter measurements.
