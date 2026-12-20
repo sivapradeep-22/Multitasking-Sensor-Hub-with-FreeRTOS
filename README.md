@@ -49,3 +49,21 @@ A real-time multitasking implementation using ESP32, FreeRTOS and an MPU6050 acc
 - Arduino IDE
 - FreeRTOS
 - MPU6050
+## Task Diagram
+    flowchart TD
+    A[ESP32] --> B[FreeRTOS Kernel]
+    B --> C[Task Scheduler]
+
+    C --> D[Sensor Task - Priority 3]
+    C --> E[LED Task - Priority 2]
+    C --> F[Serial Task - Priority 1]
+
+    D -->|500 ms| G[MPU6050 Sensor]
+    E -->|500 ms| H[LED GPIO 2]
+    F -->|2000 ms| I[Serial Monitor]
+
+    D --> J[Sensor Queue]
+    J --> F
+
+    E --> K[LED Queue]
+    K --> F
